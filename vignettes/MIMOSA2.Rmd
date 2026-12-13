@@ -141,7 +141,9 @@ p =with(s,{p = do.call(cbind,mget(colnames(Ntot)))/Ntot;colnames(p)=c("pu1","ps1
 ```
 
 ```{r,empirical_boxplots_vs_ps,message=FALSE,warning=FALSE}
-ggplot(melt(p,value.var=c("pu1","ps1","pu0","ps0")))+geom_boxplot(outlier.color=NA)+facet_wrap(~variable)+geom_jitter()+aes(x=truth,y=value)
+long <- melt(as.data.table(p), id.vars = "truth",
+             measure.vars = c("pu1", "ps1", "pu0", "ps0"))
+ggplot(long)+geom_boxplot(outlier.color=NA)+facet_wrap(~variable)+geom_jitter()+aes(x=truth,y=value)
 ```
 
 ```{r empiricalboxplots_vs_truth,message=FALSE,warning=FALSE}
